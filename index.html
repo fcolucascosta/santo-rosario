@@ -6,78 +6,187 @@
     <title>Santo Rosário</title>
     <link rel="manifest" href="manifest.json"> 
     <style>
-        body { font-family: sans-serif; background-color: #f0f0f0; margin: 0; padding: 20px; text-align: center; }
-        .container { max-width: 800px; margin: auto; background-color: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1, h2 { color: #333; }
-        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000; margin: 20px 0; }
-        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-        .mystery-group { margin-bottom: 20px; }
-        .mystery-group h2 { border-bottom: 2px solid #ccc; padding-bottom: 5px; }
-        button { background-color: #005a9c; color: white; border: none; padding: 10px 15px; margin: 5px; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
-        button:hover { background-color: #003d6b; }
-    </style>
+
+ body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #24292e; 
+    margin: 0;
+    padding: 16px;
+    text-align: center;
+    color: #ffff;
+}
+
+    /* Container principal */
+    .container {
+        max-width: 800px;
+        margin: auto;
+        background-color: #2b3137;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Títulos */
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+        color: #ffff;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 8px;
+        margin-top: 30px;
+        margin-bottom: 20px; /* Aumentado o espaço abaixo do título */
+    }
+
+    /* --- MUDANÇAS PRINCIPAIS AQUI --- */
+
+    /* NOVO: Fundo escuro para a área do vídeo */
+    .video-wrapper {
+        background-color: #0d1117; /* Azul escuro do GitHub */
+        border-radius: 12px;
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+    /* Container do Vídeo (agora dentro do wrapper) */
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* Proporção 16:9 */
+        height: 0;
+        overflow: hidden;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Grupo de Botões (Mistérios) */
+    .mystery-group {
+        margin-bottom: 20px;
+    }
+    
+    /* ALTERADO: Apenas 1 coluna e mais espaço */
+    .mystery-buttons {
+        display: grid;
+        grid-template-columns: 1fr; /* Força uma única coluna */
+        gap: 12px; /* Espaço vertical entre os botões */
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    /* ALTERADO: Estilo geral dos botões com contorno (borda) */
+    button {
+        background-color: #005a9c;
+        color: white;
+        border: 2px solid #004a8b; /* Contorno/borda azul mais escuro */
+        padding: 12px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: 500;
+        transition: background-color 0.2s, transform 0.1s;
+        width: 100%;
+    }
+    button:hover {
+        background-color: #004a8b;
+    }
+    
+    /* ALTERADO: Efeito de clique mais escuro */
+    button:active {
+        background-color: #003d6b; /* Azul ainda mais escuro ao clicar */
+        transform: scale(0.98); /* Mantém o efeito de clique */
+    }
+
+    /* Estilo do botão de reset */
+    .reset-button {
+        background-color: #004a8b;
+        border-color: #003d6b; /* Borda correspondente */
+        margin-bottom: 20px;
+    }
+</style>
 </head>
 <body>
     <div class="container">
-        <h1>Santo Rosário Interativo</h1>
+        <h1>Santo Rosário</h1>
         
-        <div class="video-container">
-            <div id="player"></div>
+        <div class="video-wrapper">
+            <div class="video-container">
+                <div id="player"></div>
+            </div>
         </div>
-           <div class="mystery-group">
+        
+        <div class="mystery-group">
             <button class="reset-button" onclick="resetProgress()">Começar do Início</button>
         </div>
 
         <div class="mystery-group">
             <h2>Mistérios Gozosos</h2>
-            <button onclick="seekTo(127)">1º Mistério</button>
-            <button onclick="seekTo(287)">2º Mistério</button>
-            <button onclick="seekTo(444)">3º Mistério</button>
-            <button onclick="seekTo(604)">4º Mistério</button>
-            <button onclick="seekTo(774)">5º Mistério</button>
+            <div class="mystery-buttons">
+                <button onclick="seekTo(127)">1º Mistério</button>
+                <button onclick="seekTo(287)">2º Mistério</button>
+                <button onclick="seekTo(444)">3º Mistério</button>
+                <button onclick="seekTo(604)">4º Mistério</button>
+                <button onclick="seekTo(774)">5º Mistério</button>
+            </div>
         </div>
 
         <div class="mystery-group">
             <h2>Mistérios Luminosos</h2>
-            <button onclick="seekTo(935)">1º Mistério</button>
-            <button onclick="seekTo(1099)">2º Mistério</button>
-            <button onclick="seekTo(1262)">3º Mistério</button>
-            <button onclick="seekTo(1425)">4º Mistério</button>
-            <button onclick="seekTo(1590)">5º Mistério</button>
+            <div class="mystery-buttons">
+                <button onclick="seekTo(935)">1º Mistério</button>
+                <button onclick="seekTo(1099)">2º Mistério</button>
+                <button onclick="seekTo(1262)">3º Mistério</button>
+                <button onclick="seekTo(1425)">4º Mistério</button>
+                <button onclick="seekTo(1590)">5º Mistério</button>
+            </div>
         </div>
 
         <div class="mystery-group">
             <h2>Mistérios Dolorosos</h2>
-            <button onclick="seekTo(1762)">1º Mistério</button>
-            <button onclick="seekTo(1935)">2º Mistério</button>
-            <button onclick="seekTo(2095)">3º Mistério</button>
-            <button onclick="seekTo(2259)">4º Mistério</button>
-            <button onclick="seekTo(2430)">5º Mistério</button>
+            <div class="mystery-buttons">
+                <button onclick="seekTo(1762)">1º Mistério</button>
+                <button onclick="seekTo(1935)">2º Mistério</button>
+                <button onclick="seekTo(2095)">3º Mistério</button>
+                <button onclick="seekTo(2259)">4º Mistério</button>
+                <button onclick="seekTo(2430)">5º Mistério</button>
+            </div>
         </div>
 
         <div class="mystery-group">
             <h2>Mistérios Gloriosos</h2>
-            <button onclick="seekTo(2602)">1º Mistério</button>
-            <button onclick="seekTo(2773)">2º Mistério</button>
-            <button onclick="seekTo(2945)">3º Mistério</button>
-            <button onclick="seekTo(3118)">4º Mistério</button>
-            <button onclick="seekTo(3291)">5º Mistério</button>
+            <div class="mystery-buttons">
+                <button onclick="seekTo(2602)">1º Mistério</button>
+                <button onclick="seekTo(2773)">2º Mistério</button>
+                <button onclick="seekTo(2945)">3º Mistério</button>
+                <button onclick="seekTo(3118)">4º Mistério</button>
+                <button onclick="seekTo(3291)">5º Mistério</button>
+            </div>
         </div>
 
         <div class="mystery-group">
             <h2>Orações Finais</h2>
-            <button onclick="seekTo(3468)">Salve Rainha</button>
+            <div class="mystery-buttons">
+                <button onclick="seekTo(3468)">Salve Rainha</button>
+            </div>
         </div>
     </div>
 
     <script>
+        // SEU CÓDIGO JAVASCRIPT CONTINUA IGUAL AQUI, SEM MUDANÇAS
         var tag = document.createElement('script');
         tag.src = "https://www.youtube.com/iframe_api";
         var firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
         var player;
-        var progressInterval; // NOVO: Variável para nosso loop de salvamento
+        var progressInterval;
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('player', {
@@ -87,7 +196,6 @@
                 playerVars: {
                     'playsinline': 1
                 },
-                // MODIFICADO: Adicionamos eventos para controlar o estado do player
                 events: {
                     'onReady': onPlayerReady,
                     'onStateChange': onPlayerStateChange
@@ -95,28 +203,21 @@
             });
         }
 
-        // NOVO: Esta função é chamada quando o player está pronto
         function onPlayerReady(event) {
-            // Carrega o progresso salvo, se existir
             const savedTime = localStorage.getItem('rosarioTimestamp');
             if (savedTime) {
-                // Pula para o tempo salvo e avisa o usuário
                 player.seekTo(parseFloat(savedTime), true);
                 alert('Continuando do ponto onde você parou!');
             }
         }
 
-        // NOVO: Esta função monitora mudanças (play, pause, etc.)
         function onPlayerStateChange(event) {
-            // Se o vídeo começar a tocar, iniciamos nosso "salvamento automático"
             if (event.data == YT.PlayerState.PLAYING) {
                 progressInterval = setInterval(() => {
                     const currentTime = player.getCurrentTime();
-                    // Salva a posição atual no localStorage
                     localStorage.setItem('rosarioTimestamp', currentTime);
-                }, 3000); // Salva a cada 3 segundos
+                }, 3000);
             } else {
-                // Se o vídeo for pausado ou terminar, paramos de salvar
                 clearInterval(progressInterval);
             }
         }
@@ -128,16 +229,13 @@
             }
         }
 
-        // NOVO: Função para o botão de reset
         function resetProgress() {
-            // Remove o item do localStorage
             localStorage.removeItem('rosarioTimestamp');
-            // Leva o vídeo para o início
             player.seekTo(0, true);
             player.playVideo();
             alert('Progresso zerado!');
         }
-        // NOVO: Script para registrar o Service Worker
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('/sw.js').then(registration => {
