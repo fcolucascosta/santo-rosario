@@ -1,0 +1,20 @@
+{
+  "name": "Santo Rosário Interativo",
+  "short_name": "Rosário",
+  "icons": [
+    {
+      "src": "icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "rosario.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#005a9c"
+}
