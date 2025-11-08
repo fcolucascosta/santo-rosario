@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outros Terços - Santo Rosário</title>
+  
+  <link rel="stylesheet" href="style.css">
+
+  </head>
+<body>
+
+  <div class="container-videos">
+    
+    <a href="index.html" class="link-voltar" style="margin-bottom: 20px;">&larr; Voltar ao Rosário Principal</a>
+    
+    <h1>Outros Terços</h1>
+    <div class="video-controls">
+        <button id="toggle-speed" class="botao-controle">
+          Velocidade (1x)
+        </button>
+      </div>
+    <div class="video-item">
+      <h2>Terço da Misericórdia e Terço de São José</h2>
+      <p>Os vídeos tocarão em sequência automática.</p>
+      
+      <div class="video-container">
+        <div id="player-playlist"></div>
+      </div>
+
+      
+    </div>
+
+  </div>
+
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  
+  <script>
+    // Variáveis globais
+    let playlistPlayer;
+    let isSpeedFast = false;
+    
+    // ID da sua Playlist
+    const ID_DA_SUA_PLAYLIST = 'PLxDJ3wYHaSFbSlODgPYtQOfX9mRP0Yq8P';
+
+    // 1. Esta função é chamada pela API do YouTube quando ela está pronta.
+    function onYouTubeIframeAPIReady() {
+      playlistPlayer = new YT.Player('player-playlist', {
+        height: '315',
+        width: '560',
+        playerVars: {
+          listType: 'playlist',
+          list: ID_DA_SUA_PLAYLIST,
+          'playsinline': 1
+        }
+      });
+    }
+
+    // 2. Funções para os botões
+    function toggleSpeed() {
+      if (isSpeedFast) {
+        playlistPlayer.setPlaybackRate(1);
+        document.getElementById('toggle-speed').innerText = 'Velocidade (1x)';
+        isSpeedFast = false;
+      } else {
+        playlistPlayer.setPlaybackRate(1.5);
+        document.getElementById('toggle-speed').innerText = 'Velocidade (1.5x)';
+        isSpeedFast = true;
+      }
+    }
+
+    // Funções playNextVideo e playPreviousVideo removidas
+    // pois os botões não existem neste HTML
+
+    // 3. Conecta os botões HTML às funções JavaScript
+    document.addEventListener('DOMContentLoaded', (event) => {
+        // JAVASCRIPT LIMPO: Removemos os 'listeners'
+        // dos botões 'next-video' e 'prev-video' que não existem.
+        document.getElementById('toggle-speed').addEventListener('click', toggleSpeed);
+    });
+  </script>
+
+</body>
+</html>
